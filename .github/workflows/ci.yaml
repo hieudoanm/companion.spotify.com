@@ -197,6 +197,19 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # The landing imports @spotify-wrapped/wasm (crates/spotify-wrapped-wasm);
+      # pkg/ is generated, not committed — build it before typecheck.
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+
+      - name: Cache cargo artifacts
+        uses: Swatinem/rust-cache@v2.9.3
+
+      - name: Build wasm bindings
+        run: make -C crates/spotify-wrapped-wasm build-wasm
+
       - name: Typecheck landing
         working-directory: packages/landing
         run: pnpm run typecheck

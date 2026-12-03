@@ -1,0 +1,18 @@
+[package]
+name = "spotify-wrapped-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "wasm-bindgen wrapper around spotify-wrapped-core for the landing app"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+spotify-wrapped-core = { path = "../spotify-wrapped-core" }
+wasm-bindgen.workspace = true

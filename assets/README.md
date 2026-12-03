@@ -25,6 +25,6 @@ Requires `brew install librsvg imagemagick` on macOS.
 
 ## Palette
 
-- Wrapped gradient `#1db954` → `#8d67ab` → `#dc148c` (equalizer bars)
+- Spotify green `#1db954` mark background + white vinyl record (`PiVinylRecord` from react-icons/pi)
 
 - Dark `#121212` background (matches the `wrapped` theme)

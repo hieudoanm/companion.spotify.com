@@ -75,7 +75,7 @@ const RootLayout: FC<RootLayoutProps> = ({ children }) => (
     data-theme="wrapped"
     suppressHydrationWarning
     className="scroll-smooth antialiased motion-reduce:scroll-auto">
-    <body className="m-0 leading-relaxed">
+    <body className="m-0 leading-relaxed" suppressHydrationWarning>
       <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       <script
         type="application/ld+json"

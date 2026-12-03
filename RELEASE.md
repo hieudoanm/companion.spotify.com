@@ -8,12 +8,12 @@ emails you and it reads the JSON locally.
 
 ### Download
 
-| Platform            | Asset                                              |
-| ------------------- | -------------------------------------------------- |
-| Linux x86_64        | `cli-spotify-wrapped-x86_64-unknown-linux-gnu`     |
-| macOS Apple Silicon | `cli-spotify-wrapped-aarch64-apple-darwin`         |
-| macOS Intel         | `cli-spotify-wrapped-x86_64-apple-darwin`          |
-| Windows x86_64      | `cli-spotify-wrapped-x86_64-pc-windows-msvc.exe`   |
+| Platform            | Asset                                            |
+| ------------------- | ------------------------------------------------ |
+| Linux x86_64        | `cli-spotify-wrapped-x86_64-unknown-linux-gnu`   |
+| macOS Apple Silicon | `cli-spotify-wrapped-aarch64-apple-darwin`       |
+| macOS Intel         | `cli-spotify-wrapped-x86_64-apple-darwin`        |
+| Windows x86_64      | `cli-spotify-wrapped-x86_64-pc-windows-msvc.exe` |
 
 ### Quick start
 

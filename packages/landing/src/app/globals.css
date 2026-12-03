@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+@import 'highlight.js/styles/github-dark.min.css';
+@plugin '@tailwindcss/typography';
+@plugin 'daisyui' {
+  themes:
+    wrapped --default,
+    wrapped-light;
+}
+@plugin 'daisyui/theme' {
+  name: 'wrapped';
+  default: true;
+  prefersdark: true;
+  color-scheme: 'dark';
+  --color-base-100: #121212;
+  --color-base-200: #181818;
+  --color-base-300: #282828;
+  --color-base-content: #ffffff;
+  --color-primary: #1db954;
+  --color-primary-content: #121212;
+  --color-secondary: #1e4d38;
+  --color-secondary-content: #ffffff;
+  --color-accent: #3ddc84;
+  --color-accent-content: #052e16;
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
+  --color-info: #509bf5;
+  --color-info-content: #121212;
+  --color-success: #1db954;
+  --color-success-content: #121212;
+  --color-warning: #f59b23;
+  --color-warning-content: #121212;
+  --color-error: #e22134;
+  --color-error-content: #ffffff;
+  --radius-selector: 9999px;
+  --radius-field: 9999px;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+@plugin 'daisyui/theme' {
+  name: 'wrapped-light';
+  default: false;
+  prefersdark: false;
+  color-scheme: 'light';
+  --color-base-100: #ffffff;
+  --color-base-200: #f5f5f5;
+  --color-base-300: #e0e0e0;
+  --color-base-content: #121212;
+  --color-primary: #14833b;
+  --color-primary-content: #ffffff;
+  --color-secondary: #256b45;
+  --color-secondary-content: #ffffff;
+  --color-accent: #22c55e;
+  --color-accent-content: #052e16;
+  --color-neutral: #535353;
+  --color-neutral-content: #ffffff;
+  --color-info: #509bf5;
+  --color-info-content: #ffffff;
+  --color-success: #14833b;
+  --color-success-content: #ffffff;
+  --color-warning: #df9500;
+  --color-warning-content: #121212;
+  --color-error: #e22134;
+  --color-error-content: #ffffff;
+  --radius-selector: 9999px;
+  --radius-field: 9999px;
+  --radius-box: 1rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* theme toggle icons: moon shows in light mode, sun in dark mode */
+[data-theme='wrapped'] .theme-icon-moon,
+[data-theme='wrapped-light'] .theme-icon-sun {
+  display: none;
+}
+
+/* ---------- outline buttons: soften so they don't overpower ---------- */
+
+.btn-outline {
+  border-color: color-mix(in oklab, currentColor 30%, transparent);
+  color: color-mix(in oklab, currentColor 80%, transparent);
+}
+
+.btn-outline:hover {
+  border-color: color-mix(in oklab, currentColor 50%, transparent);
+  background-color: color-mix(in oklab, currentColor 8%, transparent);
+}
+
+/* ---------- docs prose (Tailwind Typography, literal theme values) ---------- */
+
+.prose {
+  --tw-prose-body: var(--color-base-content);
+  --tw-prose-headings: var(--color-base-content);
+  --tw-prose-lead: #9ca3af;
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-base-content);
+  --tw-prose-counters: #9ca3af;
+  --tw-prose-bullets: var(--color-base-300);
+  --tw-prose-hr: var(--color-base-300);
+  --tw-prose-quotes: #9ca3af;
+  --tw-prose-quote-borders: var(--color-primary);
+  --tw-prose-captions: #9ca3af;
+  --tw-prose-code: var(--color-base-content);
+  --tw-prose-pre-code: #e8e8e8;
+  --tw-prose-pre-bg: #0d0d0d;
+  --tw-prose-th-borders: var(--color-base-300);
+  --tw-prose-td-borders: var(--color-base-300);
+}
+
+[data-theme='wrapped-light'] .prose {
+  --tw-prose-lead: #6b7280;
+  --tw-prose-counters: #6b7280;
+  --tw-prose-quotes: #6b7280;
+  --tw-prose-captions: #6b7280;
+  --tw-prose-pre-code: #1f2937;
+  --tw-prose-pre-bg: #f3f4f6;
+}

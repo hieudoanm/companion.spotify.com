@@ -1,0 +1,18 @@
+[package]
+name = "spotify-wrapped-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "spotify-wrapped command-line interface"
+
+[[bin]]
+name = "spotify-wrapped"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+serde_json.workspace = true
+spotify-wrapped-core = { path = "../spotify-wrapped-core" }

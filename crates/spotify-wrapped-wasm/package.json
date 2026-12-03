@@ -1,0 +1,22 @@
+{
+  "name": "@spotify-wrapped/wasm",
+  "version": "0.0.1",
+  "private": true,
+  "description": "wasm-bindgen build of spotify-wrapped-wasm for the landing app",
+  "type": "module",
+  "types": "./pkg/spotify_wrapped_wasm.d.ts",
+  "main": "./pkg/spotify_wrapped_wasm.js",
+  "module": "./pkg/spotify_wrapped_wasm.js",
+  "exports": {
+    ".": {
+      "types": "./pkg/spotify_wrapped_wasm.d.ts",
+      "import": "./pkg/spotify_wrapped_wasm.js"
+    }
+  },
+  "files": [
+    "pkg"
+  ],
+  "scripts": {
+    "build:wasm": "make build-wasm"
+  }
+}

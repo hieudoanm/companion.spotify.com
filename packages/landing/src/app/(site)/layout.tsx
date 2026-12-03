@@ -1,0 +1,43 @@
+import type { FC, ReactNode } from 'react';
+import Footer from '@/components/molecules/Footer';
+import Navbar from '@/components/molecules/Navbar';
+
+const GITHUB = 'https://github.com/hieudoanm/spotify.wrapped';
+
+const NAV_LINKS = [
+  { label: 'Blog', href: '/blog/' },
+  { label: 'Downloads', href: '/downloads/' },
+];
+
+const NAV_GROUPS = [
+  {
+    label: 'Apps',
+    items: [
+      { label: 'Your Wrapped', href: '/you/' },
+      { label: 'My Wrapped', href: '/me/' },
+    ],
+  },
+];
+
+interface SiteLayoutProps {
+  children: ReactNode;
+}
+
+const SiteLayout: FC<SiteLayoutProps> = ({ children }) => (
+  <div className="bg-base-100 text-base-content min-h-dvh">
+    <Navbar
+      name="spotify.wrapped"
+      links={NAV_LINKS}
+      groups={NAV_GROUPS}
+      githubUrl={GITHUB}
+    />
+    {children}
+    <Footer
+      name="spotify.wrapped"
+      tagline="your data stays yours · local-first · MIT licensed"
+      githubUrl={GITHUB}
+    />
+  </div>
+);
+
+export default SiteLayout;
