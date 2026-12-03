@@ -8,12 +8,14 @@ emails you and it reads the JSON locally.
 
 ### Download
 
-| Platform            | Asset                                            |
-| ------------------- | ------------------------------------------------ |
-| Linux x86_64        | `cli-spotify-wrapped-x86_64-unknown-linux-gnu`   |
-| macOS Apple Silicon | `cli-spotify-wrapped-aarch64-apple-darwin`       |
-| macOS Intel         | `cli-spotify-wrapped-x86_64-apple-darwin`        |
-| Windows x86_64      | `cli-spotify-wrapped-x86_64-pc-windows-msvc.exe` |
+Prebuilt binaries: [latest release](https://github.com/hieudoanm/spotify.wrapped/releases/latest) · [downloads page](https://hieudoanm.github.io/spotify.wrapped/downloads/)
+
+| Platform            | Asset                                                                                                                                              |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Linux x86_64        | [`cli-spotify-wrapped-x86_64-unknown-linux-gnu`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-x86_64-unknown-linux-gnu)   |
+| macOS Apple Silicon | [`cli-spotify-wrapped-aarch64-apple-darwin`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-aarch64-apple-darwin)           |
+| macOS Intel         | [`cli-spotify-wrapped-x86_64-apple-darwin`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-x86_64-apple-darwin)             |
+| Windows x86_64      | [`cli-spotify-wrapped-x86_64-pc-windows-msvc.exe`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-x86_64-pc-windows-msvc.exe) |
 
 ### Quick start
 

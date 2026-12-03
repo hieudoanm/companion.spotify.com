@@ -285,3 +285,169 @@ pub fn parse_events_lenient(json: &str) -> Result<Vec<PlayEvent>, ParseError> {
 pub fn sort_events(events: &mut [PlayEvent]) {
     events.sort_by_key(|e| e.ts);
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::Write;
+
+    const SAMPLE: &str = r#"[
+        {"ts":"1704067200000","msPlayed":180000,"trackName":"Song A","artistName":"Artist X","albumName":"Album","spotify_track_uri":"spotify:track:1","platform":"Android"},
+        {"ts":1704153600000,"msPlayed":200000.5,"trackName":"Song B","artistName":"Artist Y"},
+        {"ts":"1704240000000","msPlayed":"150000","trackName":"Song A","artistName":"Artist X"}
+    ]"#;
+
+    #[test]
+    fn parse_basic_array() {
+        let events = parse_events(SAMPLE).unwrap();
+        assert_eq!(events.len(), 3);
+        assert_eq!(events[0].track_name, "Song A");
+        assert_eq!(events[0].ms_played, 180_000);
+        assert_eq!(events[0].album_name.as_deref(), Some("Album"));
+        assert_eq!(events[0].platform.as_deref(), Some("Android"));
+        // numeric ts + float msPlayed tolerated
+        assert_eq!(events[1].ms_played, 200_000);
+        // string msPlayed tolerated
+        assert_eq!(events[2].ms_played, 150_000);
+        // missing optionals → None
+        assert!(events[1].album_name.is_none());
+        assert!(events[1].track_uri.is_none());
+    }
+
+    #[test]
+    fn parse_empty_array() {
+        assert!(matches!(parse_events("[]"), Err(ParseError::Empty)));
+    }
+
+    #[test]
+    fn parse_invalid_json() {
+        assert!(matches!(parse_events("not json"), Err(ParseError::Json(_))));
+        assert!(matches!(
+            parse_events("[{\"ts\":\"abc\"}]"),
+            Err(ParseError::Json(_))
+        ));
+    }
+
+    #[test]
+    fn parse_missing_required_field() {
+        // trackName/artistName default to "" — only ts is truly required
+        let json = r#"[{"ts":"1704067200000"}]"#;
+        let events = parse_events(json).unwrap();
+        assert_eq!(events[0].track_name, "");
+    }
+
+    #[test]
+    fn parse_timestamp_out_of_range() {
+        // i64::MAX ms is far beyond DateTime range
+        let json = format!(r#"[{{"ts":"{}"}}]"#, i64::MAX);
+        assert!(matches!(parse_events(&json), Err(ParseError::Timestamp(_))));
+    }
+
+    #[test]
+    fn lenient_single_object_and_garbage() {
+        let single = r#"{"ts":"1704067200000","msPlayed":1000,"trackName":"T","artistName":"A"}"#;
+        assert_eq!(parse_events_lenient(single).unwrap().len(), 1);
+        assert!(matches!(parse_events_lenient("42"), Err(ParseError::Empty)));
+        assert!(matches!(
+            parse_events_lenient("[1,2,3]"),
+            Err(ParseError::Json(_))
+        ));
+    }
+
+    #[test]
+    fn many_docs() {
+        let docs = [SAMPLE, SAMPLE];
+        assert_eq!(parse_events_many(&docs).unwrap().len(), 6);
+        let bad = ["not json", "[]"];
+        assert!(matches!(parse_events_many(&bad), Err(ParseError::Empty)));
+        // mix of good and bad docs → good ones win
+        let mixed = ["garbage", SAMPLE];
+        assert_eq!(parse_events_many(&mixed).unwrap().len(), 3);
+    }
+
+    fn make_zip(entries: &[(&str, &str)]) -> Vec<u8> {
+        let mut buf = Cursor::new(Vec::new());
+        {
+            let mut zip = zip::ZipWriter::new(&mut buf);
+            let opts = zip::write::SimpleFileOptions::default();
+            for (name, contents) in entries {
+                zip.start_file(*name, opts).unwrap();
+                zip.write_all(contents.as_bytes()).unwrap();
+            }
+            zip.finish().unwrap();
+        }
+        buf.into_inner()
+    }
+
+    #[test]
+    fn zip_roundtrip() {
+        let zip_bytes = make_zip(&[
+            ("StreamingHistory0.json", SAMPLE),
+            ("StreamingHistory1.json", SAMPLE),
+            ("UserCustomImages.json", r#"[{"x":1}]"#),
+            ("README.txt", "not json at all"),
+            ("nested/StreamingHistory2.json", SAMPLE),
+        ]);
+        let events = events_from_zip(&zip_bytes).unwrap();
+        assert_eq!(events.len(), 9);
+    }
+
+    #[test]
+    fn zip_empty_and_invalid() {
+        let empty_zip = make_zip(&[("notes.txt", "hi")]);
+        assert!(matches!(
+            events_from_zip(&empty_zip),
+            Err(ParseError::Empty)
+        ));
+        assert!(matches!(
+            events_from_zip(b"not a zip"),
+            Err(ParseError::Zip(_))
+        ));
+    }
+
+    #[test]
+    fn inspect_classifies_members() {
+        let zip_bytes = make_zip(&[
+            ("StreamingHistory0.json", SAMPLE),
+            ("UserCustomImages.json", r#"[{"x":1}]"#),
+            ("broken.json", "{invalid"),
+            ("logo.png", "PNG"),
+        ]);
+        let report = inspect_zip(&zip_bytes).unwrap();
+        assert_eq!(report.total_events, 3);
+        let kinds: Vec<(&str, &str)> = report
+            .files
+            .iter()
+            .map(|f| (f.name.as_str(), f.kind.as_str()))
+            .collect();
+        assert_eq!(
+            kinds,
+            vec![
+                ("StreamingHistory0.json", "streaming_history"),
+                ("UserCustomImages.json", "json"),
+                ("broken.json", "error"),
+                ("logo.png", "non_json"),
+            ]
+        );
+        // error file carries a detail message
+        let broken = report
+            .files
+            .iter()
+            .find(|f| f.name == "broken.json")
+            .unwrap();
+        assert!(broken.detail.is_some());
+    }
+
+    #[test]
+    fn inspect_invalid_zip() {
+        assert!(matches!(inspect_zip(b"junk"), Err(ParseError::Zip(_))));
+    }
+
+    #[test]
+    fn sort_orders_by_ts() {
+        let mut events = parse_events(SAMPLE).unwrap();
+        events.reverse();
+        sort_events(&mut events);
+        assert!(events.windows(2).all(|w| w[0].ts <= w[1].ts));
+    }
+}
