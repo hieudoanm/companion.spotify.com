@@ -1,0 +1,38 @@
+{
+  "name": "@spotify-wrapped/workspace",
+  "version": "0.0.1",
+  "private": true,
+  "description": "spotify.wrapped — Spotify data-export analysis: CLI + landing with in-browser Wrapped-style reports",
+  "license": "MIT",
+  "author": {
+    "name": "hieudoanm",
+    "email": "hieu.doan.professional@gmail.com",
+    "url": "https://hieudoanm.github.io"
+  },
+  "packageManager": "pnpm@12.25.1",
+  "engines": {
+    "node": "26.14.0"
+  },
+  "scripts": {
+    "prepare": "husky || true",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "test": "turbo run test --concurrency=1",
+    "typecheck": "turbo run typecheck",
+    "format": "turbo run format"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "21.3.0",
+    "@commitlint/config-conventional": "21.3.0",
+    "husky": "9.1.7",
+    "lint-staged": "17.6.3",
+    "prettier": "3.10.1",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "turbo": "2.11.13"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,md,mdx,css,scss,html,yml,yaml}": "prettier --cache --write",
+    "!(vendor)/**/*.rs": "rustfmt --edition 2021"
+  }
+}
