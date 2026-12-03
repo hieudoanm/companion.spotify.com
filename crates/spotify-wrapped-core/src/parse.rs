@@ -140,7 +140,7 @@ pub fn events_from_zip(bytes: &[u8]) -> Result<Vec<PlayEvent>, ParseError> {
 
     for i in 0..archive.len() {
         let mut file = archive.by_index(i)?;
-        let name = file.name().to_string();
+        let name = file.name().map_err(ParseError::Zip)?.into_owned();
         if !file.is_file() || !name.to_ascii_lowercase().ends_with(".json") {
             continue;
         }
@@ -189,7 +189,7 @@ pub fn inspect_zip(bytes: &[u8]) -> Result<ZipInspection, ParseError> {
 
     for i in 0..archive.len() {
         let mut file = archive.by_index(i)?;
-        let name = file.name().to_string();
+        let name = file.name().map_err(ParseError::Zip)?.into_owned();
         if !file.is_file() {
             continue;
         }
