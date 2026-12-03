@@ -141,3 +141,76 @@ impl WrappedReport {
         1.0 - (self.unique_tracks as f64 / self.total_plays as f64)
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use chrono::TimeZone;
+
+    fn report(total_plays: u64, total_ms: u64, unique_tracks: usize) -> WrappedReport {
+        WrappedReport {
+            period_start: None,
+            period_end: None,
+            total_plays,
+            total_ms_played: total_ms,
+            unique_tracks,
+            unique_artists: 0,
+            active_days: 0,
+            longest_streak_days: 0,
+            current_streak_days: 0,
+            top_artists: vec![],
+            top_tracks: vec![],
+            top_days: vec![],
+            hour_histogram: [0; 24],
+            personality: Personality::AllRounder,
+        }
+    }
+
+    #[test]
+    fn empty_report_helpers() {
+        let r = report(0, 0, 0);
+        assert_eq!(r.total_hours(), 0);
+        assert_eq!(r.avg_ms_per_play(), 0.0);
+        assert_eq!(r.repeat_ratio(), 0.0);
+    }
+
+    #[test]
+    fn helper_math() {
+        let r = report(4, 7_200_000, 2);
+        assert_eq!(r.total_hours(), 2);
+        assert_eq!(r.avg_ms_per_play(), 1_800_000.0);
+        assert!((r.repeat_ratio() - 0.5).abs() < f64::EPSILON);
+    }
+
+    #[test]
+    fn personality_labels() {
+        assert_eq!(Personality::NightOwl.label(), "Night Owl");
+        assert_eq!(Personality::EarlyBird.label(), "Early Bird");
+        assert_eq!(Personality::AllRounder.label(), "All-Rounder");
+        assert_eq!(Personality::NightListener.label(), "Night Listener");
+        for p in [
+            Personality::NightOwl,
+            Personality::EarlyBird,
+            Personality::AllRounder,
+            Personality::NightListener,
+        ] {
+            assert!(!p.description().is_empty());
+        }
+    }
+
+    #[test]
+    fn play_event_roundtrip() {
+        let e = PlayEvent {
+            ts: Utc.timestamp_millis_opt(1_700_000_000_000).unwrap(),
+            ms_played: 1000,
+            track_name: "T".into(),
+            artist_name: "A".into(),
+            album_name: Some("Al".into()),
+            track_uri: None,
+            platform: None,
+        };
+        let json = serde_json::to_string(&e).unwrap();
+        let back: PlayEvent = serde_json::from_str(&json).unwrap();
+        assert_eq!(e, back);
+    }
+}

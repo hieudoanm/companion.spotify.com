@@ -187,3 +187,149 @@ pub fn compute_stats(events: &[PlayEvent], tz_offset_minutes: i32) -> WrappedSta
         longest_streak_days: longest_streak(&utc_days),
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use chrono::{TimeZone, Utc};
+
+    fn ev(ts_ms: i64, ms: u64, track: &str, artist: &str) -> PlayEvent {
+        PlayEvent {
+            ts: Utc.timestamp_millis_opt(ts_ms).unwrap(),
+            ms_played: ms,
+            track_name: track.to_string(),
+            artist_name: artist.to_string(),
+            album_name: None,
+            track_uri: None,
+            platform: None,
+        }
+    }
+
+    #[test]
+    fn empty_events() {
+        let s = compute_stats(&[], 0);
+        assert_eq!(s.events, 0);
+        assert_eq!(s.total_ms, 0);
+        assert_eq!(s.unique_artists, 0);
+        assert_eq!(s.unique_tracks, 0);
+        assert_eq!(s.days_active, 0);
+        assert!(s.first_play.is_none());
+        assert!(s.last_play.is_none());
+        assert!(s.top_artists.is_empty());
+        assert!(s.top_tracks.is_empty());
+        assert!(s.top_day_of_week.is_none());
+        assert!(s.top_hour.is_none());
+        assert!(s.monthly_trend.is_empty());
+        assert_eq!(s.longest_streak_days, 0);
+    }
+
+    #[test]
+    fn aggregates_like_ts_port() {
+        // Jan 1-3 2024, mixed artists/tracks/hours.
+        let day = |d: u32, h: u32, m: u32| {
+            Utc.with_ymd_and_hms(2024, 1, d, h, m, 0)
+                .unwrap()
+                .timestamp_millis()
+        };
+        let events = vec![
+            ev(day(1, 10, 0), 3_600_000, "T1", "A1"),
+            ev(day(1, 10, 30), 1_800_000, "T1", "A1"),
+            ev(day(1, 22, 0), 3_600_000, "T2", "A2"),
+            ev(day(2, 10, 0), 7_200_000, "T1", "A1"),
+            ev(day(3, 10, 0), 900_000, "T3", "A3"),
+        ];
+        let s = compute_stats(&events, 0);
+        assert_eq!(s.events, 5);
+        assert_eq!(s.total_ms, 17_100_000);
+        assert_eq!(s.unique_artists, 3);
+        assert_eq!(s.unique_tracks, 3);
+        assert_eq!(s.days_active, 3);
+        assert_eq!(s.longest_streak_days, 3);
+        // A1 has most ms → top artist
+        assert_eq!(s.top_artists[0].name, "A1");
+        assert_eq!(s.top_artists[0].ms, 12_600_000);
+        assert_eq!(s.top_artists[0].plays, 3);
+        // top track key is "Artist — Track"
+        assert_eq!(s.top_tracks[0].name, "A1 — T1");
+        // hour buckets: 10:00 has 3 plays, 22:00 one
+        assert_eq!(s.top_hour.unwrap().label, "10:00");
+        // all Mondays? Jan 1 2024 is Monday → Mon
+        assert_eq!(s.top_day_of_week.unwrap().label, "Mon");
+        // monthly trend chronological
+        assert_eq!(s.monthly_trend.len(), 1);
+        assert_eq!(s.monthly_trend[0].label, "Jan 2024");
+        assert!(s.first_play.unwrap().starts_with("2024-01-01"));
+        assert!(s.last_play.unwrap().starts_with("2024-01-03"));
+    }
+
+    #[test]
+    fn timezone_offset_shifts_buckets() {
+        // 2024-01-01 02:30 UTC = Dec 31 21:30 in UTC-5 (offset +300).
+        let ts = Utc
+            .with_ymd_and_hms(2024, 1, 1, 2, 30, 0)
+            .unwrap()
+            .timestamp_millis();
+        let events = vec![ev(ts, 3_600_000, "T", "A")];
+        let s = compute_stats(&events, 300);
+        assert_eq!(s.top_hour.unwrap().label, "21:00");
+        // UTC day buckets for streak/days_active stay UTC
+        assert_eq!(s.days_active, 1);
+    }
+
+    #[test]
+    fn streak_with_gaps() {
+        let day = |d: u32| {
+            Utc.with_ymd_and_hms(2024, 1, d, 12, 0, 0)
+                .unwrap()
+                .timestamp_millis()
+        };
+        // days 1,2,3 and 5 → longest streak 3
+        let events: Vec<_> = [1, 2, 3, 5]
+            .iter()
+            .map(|&d| ev(day(d), 1000, "T", "A"))
+            .collect();
+        let s = compute_stats(&events, 0);
+        assert_eq!(s.longest_streak_days, 3);
+        assert_eq!(s.days_active, 4);
+    }
+
+    #[test]
+    fn month_and_weekday_labels() {
+        assert_eq!(month_label(1), "Jan");
+        assert_eq!(month_label(12), "Dec");
+        assert_eq!(month_label(13), "Dec"); // unreachable but safe
+        for (w, name) in [
+            (Weekday::Sun, "Sun"),
+            (Weekday::Mon, "Mon"),
+            (Weekday::Tue, "Tue"),
+            (Weekday::Wed, "Wed"),
+            (Weekday::Thu, "Thu"),
+            (Weekday::Fri, "Fri"),
+            (Weekday::Sat, "Sat"),
+        ] {
+            assert_eq!(weekday_label(w), name);
+        }
+    }
+
+    #[test]
+    fn top_label_picks_max() {
+        let mut map = HashMap::new();
+        map.insert("a".to_string(), 10u64);
+        map.insert("b".to_string(), 50u64);
+        let top = top_label(&map).unwrap();
+        assert_eq!(top.label, "b");
+        assert_eq!(top.ms, 50);
+        assert!(top_label(&HashMap::new()).is_none());
+    }
+
+    #[test]
+    fn serialization_is_camel_case() {
+        let s = compute_stats(&[ev(1_704_067_200_000, 1000, "T", "A")], 0);
+        let json = serde_json::to_value(&s).unwrap();
+        assert!(json.get("totalMs").is_some());
+        assert!(json.get("topArtists").is_some());
+        assert!(json.get("monthlyTrend").is_some());
+        assert!(json.get("longestStreakDays").is_some());
+        assert!(json.get("total_ms").is_none());
+    }
+}
