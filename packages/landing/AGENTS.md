@@ -41,7 +41,7 @@ pnpm run test     # vitest
 - `basePath` is `/spotify.wrapped` in production — asset URLs in metadata
   are already basePath-aware via `metadataBase`; raw `fetch`/`<img>` URLs
   must be prefixed manually.
-- Themes `wrapped` (dark, default) / `wrapped-light` on `<html>` via
+- Themes `wrapped-dark` (dark, default) / `wrapped-light` on `<html>` via
   `data-theme`; keep the init script (`wrapped-theme` localStorage key) and
   `ThemeToggle` constants in sync.
 - Keep source files under ~200 lines — split components rather than grow.
