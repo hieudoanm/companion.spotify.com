@@ -3,6 +3,10 @@ import Footer from '@/components/molecules/Footer';
 import Navbar from '@/components/molecules/Navbar';
 
 const GITHUB = 'https://github.com/hieudoanm/spotify.wrapped';
+const LOGO =
+  process.env.NODE_ENV === 'production'
+    ? '/spotify.wrapped/logo.svg'
+    : '/logo.svg';
 
 const NAV_LINKS = [
   { label: 'Blog', href: '/blog/' },
@@ -27,6 +31,7 @@ const SiteLayout: FC<SiteLayoutProps> = ({ children }) => (
   <div className="bg-base-100 text-base-content min-h-dvh">
     <Navbar
       name="spotify.wrapped"
+      logoSrc={LOGO}
       links={NAV_LINKS}
       groups={NAV_GROUPS}
       githubUrl={GITHUB}
