@@ -38,9 +38,9 @@
   --color-green: oklch(77% 0.107 158.1);
   --color-blue: oklch(72.5% 0.128 256.3);
   --color-purple: oklch(72.1% 0.144 295);
-  --radius-selector: 9999px;
-  --radius-field: 9999px;
-  --radius-box: 1rem;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -79,9 +79,9 @@
   --color-green: oklch(51.9% 0.104 157.1);
   --color-blue: oklch(51.7% 0.133 253.9);
   --color-purple: oklch(51.5% 0.154 295.1);
-  --radius-selector: 9999px;
-  --radius-field: 9999px;
-  --radius-box: 1rem;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
