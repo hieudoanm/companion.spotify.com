@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "spotify.wrapped — your year in music, locally",
+  "short_name": "spotify.wrapped",
+  "description": "Spotify Wrapped-style stats from your own data export — analyzed locally in the browser or CLI.",
+  "lang": "en-US",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "any",
+  "background_color": "#121212",
+  "theme_color": "#1db954",
+  "categories": ["music", "utilities"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

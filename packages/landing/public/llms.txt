@@ -1,0 +1,25 @@
+# spotify.wrapped
+
+> Spotify Wrapped-style analysis of your own Spotify data export — top
+> artists, tracks, minutes by month and listening streaks, computed
+> entirely on your machine by a Rust CLI and an in-browser app. No account,
+> no upload, no telemetry.
+
+## Pages
+
+- [Home](/): Project overview and feature highlights.
+- [App](/app): In-browser analyzer — drop your Spotify export zip and get
+  Wrapped-style stats; parsed client-side only.
+- [Blog](/blog): "How it works" — the export format, aggregation pipeline
+  and privacy model, with real code excerpts.
+
+## Facts
+
+- Input is the official Spotify "Download your data" export zip
+  (Settings → Privacy → Download your data).
+- CLI binary `spotify-wrapped` (Rust): `doctor`, `analyze`, `report`,
+  `json` subcommands.
+- The web app parses the zip in the browser — export data never leaves
+  the user's machine.
+- Rust core (`spotify-wrapped-core`) and the TypeScript port in the web
+  app implement the same stat definitions.

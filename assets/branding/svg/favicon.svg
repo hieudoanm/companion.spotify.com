@@ -1,7 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" rx="14" fill="#0B0B0F"/>
-  <rect x="15" y="38" width="5" height="11" rx="2.5" fill="#1DB954"/>
-  <rect x="22" y="30" width="5" height="19" rx="2.5" fill="#1ED760"/>
-  <rect x="29" y="22" width="5" height="27" rx="2.5" fill="#1ED760" opacity="0.8"/>
-  <path d="M41 20 L54 32 L41 44 Z" fill="#F43F5E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1db954"/>
+      <stop offset="0.55" stop-color="#8d67ab"/>
+      <stop offset="1" stop-color="#dc148c"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#121212"/>
+  <g fill="url(#g)">
+    <rect x="14" y="26" width="5" height="12" rx="2.5"/>
+    <rect x="22" y="18" width="5" height="28" rx="2.5"/>
+    <rect x="30" y="24" width="5" height="16" rx="2.5"/>
+    <rect x="38" y="14" width="5" height="36" rx="2.5"/>
+    <rect x="46" y="22" width="5" height="20" rx="2.5"/>
+  </g>
 </svg>

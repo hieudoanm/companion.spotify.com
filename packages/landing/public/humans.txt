@@ -1,0 +1,7 @@
+/* TEAM */
+hieudoan: https://github.com/hieudoanm
+
+/* SITE */
+Last update: 2026-12-03
+Site: https://hieudoanm.github.io/spotify.wrapped/
+Language: English

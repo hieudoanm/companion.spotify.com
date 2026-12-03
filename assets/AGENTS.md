@@ -15,4 +15,4 @@ source of truth; everything in `branding/png/` and
   (ImageMagick) for `favicon.ico` — skips it with a warning if absent.
 - `sync-assets.sh` renders `logo.png` at 512×512, `og.png` at 1200×630,
   and `favicon.ico` at 16/32/48/256.
-- Palette: green `#1DB954`/`#1ED760`, rose `#F43F5E`, dark `#0B0B0F`.
+- Palette: Wrapped gradient `#1db954`→`#8d67ab`→`#dc148c`, dark `#121212` (matches globals.css `wrapped` theme).

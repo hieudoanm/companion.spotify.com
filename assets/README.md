@@ -25,6 +25,6 @@ Requires `brew install librsvg imagemagick` on macOS.
 
 ## Palette
 
-- Spotify green `#1DB954` / `#1ED760` (equalizer bars)
-- Wrapped accent rose `#F43F5E` (play marker)
-- Dark `#0B0B0F` background
+- Wrapped gradient `#1db954` → `#8d67ab` → `#dc148c` (equalizer bars)
+
+- Dark `#121212` background (matches the `wrapped` theme)
