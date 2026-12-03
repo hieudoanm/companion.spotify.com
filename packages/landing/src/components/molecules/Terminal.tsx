@@ -29,7 +29,7 @@ const TK: Record<TokKind, string> = {
   num: 'text-orange-300',
   time: 'text-fuchsia-300',
   rank: 'text-rose-300',
-  dim: 'text-slate-400',
+  dim: 'text-base-content/50',
   ok: 'text-gray-200',
   err: 'text-red-400',
 };
