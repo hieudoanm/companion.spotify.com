@@ -3,11 +3,11 @@
 @plugin '@tailwindcss/typography';
 @plugin 'daisyui' {
   themes:
-    wrapped --default,
+    wrapped-dark --default,
     wrapped-light;
 }
 @plugin 'daisyui/theme' {
-  name: 'wrapped';
+  name: 'wrapped-dark';
   default: true;
   prefersdark: true;
   color-scheme: 'dark';
@@ -76,7 +76,7 @@
 }
 
 /* theme toggle icons: moon shows in light mode, sun in dark mode */
-[data-theme='wrapped'] .theme-icon-moon,
+[data-theme='wrapped-dark'] .theme-icon-moon,
 [data-theme='wrapped-light'] .theme-icon-sun {
   display: none;
 }

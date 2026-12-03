@@ -5,7 +5,7 @@ import { PiMoon, PiSun } from 'react-icons/pi';
 
 export const THEME_STORAGE_KEY = 'wrapped-theme';
 export const LIGHT_THEME = 'wrapped-light';
-export const DARK_THEME = 'wrapped';
+export const DARK_THEME = 'wrapped-dark';
 
 const toggleTheme = () => {
   const root = document.documentElement;
