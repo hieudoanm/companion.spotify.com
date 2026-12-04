@@ -1,10 +1,14 @@
 'use client';
 
-import { PiArrowCounterClockwise } from 'react-icons/pi';
+import dynamic from 'next/dynamic';
+import { useState } from 'react';
+import { PiArrowCounterClockwise, PiPlay } from 'react-icons/pi';
 import type { FC } from 'react';
 import type { WrappedStats } from '@/lib/spotify/types';
 import TrendChart from './TrendChart';
 import TopList from './TopList';
+
+const StoryView = dynamic(() => import('./story/StoryView'), { ssr: false });
 
 interface StatsViewProps {
   stats: WrappedStats;
@@ -37,9 +41,11 @@ const StatsView: FC<StatsViewProps> = ({
   fileCount,
   fileName,
   onReset,
-}) => (
-  <div className="flex flex-col gap-8">
-    {(fileName || onReset) && (
+}) => {
+  const [showStories, setShowStories] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-base-content/60 m-0 text-sm">
           {fileName && (
@@ -48,39 +54,58 @@ const StatsView: FC<StatsViewProps> = ({
               {fileCount != null && ` — ${fileCount} files`},{' '}
             </>
           )}
-          {stats.events.toLocaleString()} plays, {stats.daysActive} active days (
-          {fmtDate(stats.firstPlay)} → {fmtDate(stats.lastPlay)}).
+          {stats.events.toLocaleString()} plays, {stats.daysActive} active days
+          ({fmtDate(stats.firstPlay)} → {fmtDate(stats.lastPlay)}).
         </p>
-        {onReset && (
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={onReset}
-            className="btn btn-outline btn-sm gap-1.5">
-            <PiArrowCounterClockwise className="h-4 w-4" /> Analyze another file
+            onClick={() => setShowStories(true)}
+            className="btn btn-primary btn-sm gap-1.5">
+            <PiPlay className="h-4 w-4" /> View stories
           </button>
-        )}
+          {onReset && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="btn btn-outline btn-sm gap-1.5">
+              <PiArrowCounterClockwise className="h-4 w-4" /> Analyze another
+              file
+            </button>
+          )}
+        </div>
       </div>
-    )}
 
-    <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
-      <StatCard value={fmtHours(stats.totalMs)} label="hours" />
-      <StatCard value={stats.topArtists[0]?.name ?? '—'} label="#1 artist" />
-      <StatCard
-        value={stats.topArtists[0] ? fmtHours(stats.topArtists[0].ms) : '—'}
-        label="top artist hours"
-      />
-      <StatCard value={stats.topDayOfWeek?.label ?? '—'} label="favorite day" />
-      <StatCard value={stats.topHour?.label ?? '—'} label="peak hour" />
-      <StatCard value={`${stats.longestStreakDays}d`} label="longest streak" />
+      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <StatCard value={fmtHours(stats.totalMs)} label="hours" />
+        <StatCard value={stats.topArtists[0]?.name ?? '—'} label="#1 artist" />
+        <StatCard
+          value={stats.topArtists[0] ? fmtHours(stats.topArtists[0].ms) : '—'}
+          label="top artist hours"
+        />
+        <StatCard
+          value={stats.topDayOfWeek?.label ?? '—'}
+          label="favorite day"
+        />
+        <StatCard value={stats.topHour?.label ?? '—'} label="peak hour" />
+        <StatCard
+          value={`${stats.longestStreakDays}d`}
+          label="longest streak"
+        />
+      </div>
+
+      <div className="grid gap-6 md:grid-cols-2">
+        <TopList title="Top artists" entries={stats.topArtists} />
+        <TopList title="Top tracks" entries={stats.topTracks} />
+      </div>
+
+      <TrendChart data={stats.monthlyTrend} />
+
+      {showStories && (
+        <StoryView stats={stats} onClose={() => setShowStories(false)} />
+      )}
     </div>
-
-    <div className="grid gap-6 md:grid-cols-2">
-      <TopList title="Top artists" entries={stats.topArtists} />
-      <TopList title="Top tracks" entries={stats.topTracks} />
-    </div>
-
-    <TrendChart data={stats.monthlyTrend} />
-  </div>
-);
+  );
+};
 
 export default StatsView;
