@@ -1,5 +1,7 @@
 # spotify.wrapped
 
+[![CI](https://github.com/hieudoanm/spotify.wrapped/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/spotify.wrapped/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Turn your **Spotify data export** into a Spotify Wrapped-style report — top
 artists, tracks, minutes by month, listening streaks and genre breakdown —
 computed entirely on your machine. No account, no upload, no telemetry.
@@ -46,11 +48,12 @@ make analyze ZIP=~/Downloads/spotify_data_export.zip
 ```text
 spotify.wrapped/
 ├── crates/
-│   ├── spotify-wrapped-core/   # zip extraction, JSON parsing, aggregation
-│   └── spotify-wrapped-cli/    # spotify-wrapped binary (clap)
+│   ├── spotify-wrapped-core/     # zip extraction, JSON parsing, aggregation
+│   ├── spotify-wrapped-cli/      # spotify-wrapped binary (clap)
+│   └── spotify-wrapped-wasm/     # wasm-bindgen wrapper for the in-browser app
 ├── packages/
-│   └── landing/                # Next.js static site → GitHub Pages
-│                               #   + in-browser upload app + blog post
+│   └── landing/                  # Next.js static site → GitHub Pages
+│                                 #   /you upload → /you/results, /me, blog
 ├── docs/                       # numbered spec docs (00–12)
 ├── assets/                     # canonical branding SVGs + generated PNGs
 └── scripts/                    # install.sh / install-local.sh
@@ -67,3 +70,7 @@ Everything is local-first:
 
 See `docs/00-overview.md` for the product spec and `CONTRIBUTING.md` for the
 rules that keep it that way.
+
+## License
+
+[MIT](LICENSE)
