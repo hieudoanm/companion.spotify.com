@@ -1,4 +1,4 @@
-## spotify.wrapped — latest build
+## companion.spotify.com — latest build
 
 A local-first toolkit that turns your Spotify data export into a
 Spotify Wrapped-style report — top artists, tracks, minutes by month,
@@ -8,14 +8,14 @@ emails you and it reads the JSON locally.
 
 ### Download
 
-Prebuilt binaries: [latest release](https://github.com/hieudoanm/spotify.wrapped/releases/latest) · [downloads page](https://hieudoanm.github.io/spotify.wrapped/downloads/)
+Prebuilt binaries: [latest release](https://github.com/hieudoanm/companion.spotify.com/releases/latest) · [downloads page](https://hieudoanm.github.io/companion.spotify.com/downloads/)
 
 | Platform            | Asset                                                                                                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Linux x86_64        | [`cli-spotify-wrapped-x86_64-unknown-linux-gnu`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-x86_64-unknown-linux-gnu)   |
-| macOS Apple Silicon | [`cli-spotify-wrapped-aarch64-apple-darwin`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-aarch64-apple-darwin)           |
-| macOS Intel         | [`cli-spotify-wrapped-x86_64-apple-darwin`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-x86_64-apple-darwin)             |
-| Windows x86_64      | [`cli-spotify-wrapped-x86_64-pc-windows-msvc.exe`](https://github.com/hieudoanm/spotify.wrapped/releases/latest/download/cli-spotify-wrapped-x86_64-pc-windows-msvc.exe) |
+| Linux x86_64        | [`cli-spotify-wrapped-x86_64-unknown-linux-gnu`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-x86_64-unknown-linux-gnu)   |
+| macOS Apple Silicon | [`cli-spotify-wrapped-aarch64-apple-darwin`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-aarch64-apple-darwin)           |
+| macOS Intel         | [`cli-spotify-wrapped-x86_64-apple-darwin`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-x86_64-apple-darwin)             |
+| Windows x86_64      | [`cli-spotify-wrapped-x86_64-pc-windows-msvc.exe`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-x86_64-pc-windows-msvc.exe) |
 
 ### Quick start
 

@@ -5,5 +5,5 @@
   this checkout); `cargo install --path crates/spotify-wrapped-cli` also
   works. CI publishes a rolling `latest` GitHub release on `master`.
 - **Landing:** `packages/landing` → static export `out/` → GitHub Pages
-  at `https://hieudoanm.github.io/spotify.wrapped/`; CI `landing-build` + `landing-deploy` jobs publish `out/` to GitHub Pages.
+  at `https://hieudoanm.github.io/companion.spotify.com/`; CI `landing-build` + `landing-deploy` jobs publish `out/` to GitHub Pages.
 - **Data:** none — everything is local; no server, no storage.

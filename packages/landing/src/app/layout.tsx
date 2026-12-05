@@ -5,15 +5,15 @@ import './globals.css';
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('wrapped-theme');if(!t){t='wrapped-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const DESCRIPTION =
-  'spotify.wrapped turns your Spotify data export into a personal Wrapped — top artists, tracks, listening patterns, and more. Runs entirely in your browser.';
+  'companion.spotify.com turns your Spotify data export into a personal Wrapped — top artists, tracks, listening patterns, and more. Runs entirely in your browser.';
 
-const BASE = process.env.NODE_ENV === 'production' ? '/spotify.wrapped' : '';
+const BASE = process.env.NODE_ENV === 'production' ? '/companion.spotify.com' : '';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hieudoanm.github.io/spotify.wrapped/'),
+  metadataBase: new URL('https://hieudoanm.github.io/companion.spotify.com/'),
   title: {
-    default: 'spotify.wrapped — your year in music',
-    template: '%s — spotify.wrapped',
+    default: 'companion.spotify.com — your year in music',
+    template: '%s — companion.spotify.com',
   },
   description: DESCRIPTION,
   keywords: [
@@ -25,15 +25,15 @@ export const metadata: Metadata = {
     'local-first',
   ],
   authors: [
-    { name: 'hieudoan', url: 'https://github.com/hieudoanm/spotify.wrapped' },
+    { name: 'hieudoan', url: 'https://github.com/hieudoanm/companion.spotify.com' },
   ],
   category: 'music',
   openGraph: {
-    siteName: 'spotify.wrapped',
+    siteName: 'companion.spotify.com',
     type: 'website',
-    title: 'spotify.wrapped — your year in music',
+    title: 'companion.spotify.com — your year in music',
     description: DESCRIPTION,
-    url: 'https://hieudoanm.github.io/spotify.wrapped/',
+    url: 'https://hieudoanm.github.io/companion.spotify.com/',
     images: ['/og.png'],
   },
   twitter: { card: 'summary_large_image' },
@@ -51,17 +51,17 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'spotify.wrapped',
-      url: 'https://hieudoanm.github.io/spotify.wrapped/',
+      name: 'companion.spotify.com',
+      url: 'https://hieudoanm.github.io/companion.spotify.com/',
       description: DESCRIPTION,
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'spotify.wrapped',
+      name: 'companion.spotify.com',
       applicationCategory: 'MultimediaApplication',
       description: DESCRIPTION,
-      url: 'https://hieudoanm.github.io/spotify.wrapped/',
-      codeRepository: 'https://github.com/hieudoanm/spotify.wrapped',
+      url: 'https://hieudoanm.github.io/companion.spotify.com/',
+      codeRepository: 'https://github.com/hieudoanm/companion.spotify.com',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     },
   ],

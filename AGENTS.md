@@ -1,4 +1,4 @@
-# AGENTS.md — spotify.wrapped
+# AGENTS.md — companion.spotify.com
 
 Spotify Wrapped-style data analysis for your own Spotify export. Local-first:
 the CLI reads the zip Spotify emails you; the landing app parses the same zip
@@ -13,8 +13,8 @@ in the browser — no account, no upload, no telemetry.
   `analyze` (terminal report), `report` (HTML), `json` (machine-readable),
   `doctor` (validate an export zip)
 - `packages/landing/` — Next.js 16 static-export site → GitHub Pages
-  (`https://hieudoanm.github.io/spotify.wrapped/`, basePath
-  `/spotify.wrapped`); includes the in-browser upload app and the blog post
+  (`https://hieudoanm.github.io/companion.spotify.com/`, basePath
+  `/companion.spotify.com`); includes the in-browser upload app and the blog post
   explaining the analysis code. pnpm 12 + Node 26 + Turborepo workspace
   (see `pnpm-workspace.yaml`)
 - `docs/` — numbered spec docs (`00-overview` … `12-operations`)

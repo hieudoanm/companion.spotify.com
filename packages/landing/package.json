@@ -1,5 +1,5 @@
 {
-  "name": "@spotify.wrapped/landing",
+  "name": "@spotify-wrapped/landing",
   "version": "0.0.1",
   "private": true,
   "packageManager": "pnpm@12.26.0",

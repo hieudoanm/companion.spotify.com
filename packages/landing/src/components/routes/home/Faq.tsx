@@ -3,8 +3,8 @@ import SectionHead from '@/components/molecules/SectionHead';
 
 const FAQS = [
   {
-    q: 'How is spotify.wrapped different from Spotify Wrapped?',
-    a: 'Spotify Wrapped is a curated story Spotify chooses once a year. spotify.wrapped computes your stats from the raw export — every play with timestamps — and works year-round, on any span of history the export covers.',
+    q: 'How is companion.spotify.com different from Spotify Wrapped?',
+    a: 'Spotify Wrapped is a curated story Spotify chooses once a year. companion.spotify.com computes your stats from the raw export — every play with timestamps — and works year-round, on any span of history the export covers.',
   },
   {
     q: 'What file do I need to upload?',

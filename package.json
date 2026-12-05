@@ -2,7 +2,7 @@
   "name": "@spotify-wrapped/workspace",
   "version": "0.0.1",
   "private": true,
-  "description": "spotify.wrapped — Spotify data-export analysis: CLI + landing with in-browser Wrapped-style reports",
+  "description": "companion.spotify.com — Spotify data-export analysis: CLI + landing with in-browser Wrapped-style reports",
   "license": "MIT",
   "author": {
     "name": "hieudoanm",

@@ -8,7 +8,7 @@
 #   INSTALL_DIR=/usr/local/bin ./scripts/install.sh
 set -euo pipefail
 
-REPO="hieudoanm/spotify.wrapped"
+REPO="hieudoanm/companion.spotify.com"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 
 # Private temp dir for downloads/builds; cleaned up on exit.
@@ -49,8 +49,8 @@ if ! command -v cargo >/dev/null 2>&1; then
     exit 1
 fi
 
-git clone --depth 1 "https://github.com/${REPO}.git" "$TMP_DIR/spotify.wrapped"
-cd "$TMP_DIR/spotify.wrapped"
+git clone --depth 1 "https://github.com/${REPO}.git" "$TMP_DIR/companion.spotify.com"
+cd "$TMP_DIR/companion.spotify.com"
 cargo build --release -p spotify-wrapped-cli
 mkdir -p "$INSTALL_DIR"
 install -m 0755 target/release/spotify-wrapped "$INSTALL_DIR/spotify-wrapped"

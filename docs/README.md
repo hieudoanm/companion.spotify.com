@@ -1,4 +1,4 @@
-# spotify.wrapped — Product Specification
+# companion.spotify.com — Product Specification
 
 Product strategy · Functional requirements · Architecture · Data model ·
 Delivery roadmap
@@ -32,7 +32,7 @@ Delivery roadmap
 
 Spotify Wrapped proves people love seeing their listening data as stories —
 but it only ships one curated recap per year and keeps the data on
-Spotify's servers. `spotify.wrapped` recreates the experience from the
+Spotify's servers. `companion.spotify.com` recreates the experience from the
 data export Spotify already gives you: **any period, any stat, entirely
 local**. The CLI serves power users and scripts; the landing page serves
 everyone else — drop in the zip, get the cards, and read the blog post

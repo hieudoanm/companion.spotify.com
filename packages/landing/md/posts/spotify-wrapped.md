@@ -1,6 +1,6 @@
 ---
 title: Spotify Wrapped in Rust
-description: How spotify.wrapped turns your Spotify data export into a Wrapped-style report with a wasm-portable Rust core.
+description: How companion.spotify.com turns your Spotify data export into a Wrapped-style report with a wasm-portable Rust core.
 date: 2026-12-03
 order: 1
 tags: [rust, wasm, spotify, tutorial]
@@ -8,7 +8,7 @@ tags: [rust, wasm, spotify, tutorial]
 
 # Spotify Wrapped in Rust
 
-spotify.wrapped turns the data export Spotify emails you — a ZIP of JSON — into
+companion.spotify.com turns the data export Spotify emails you — a ZIP of JSON — into
 a Wrapped-style report. This notebook walks through the same analysis the CLI
 runs, using only three crates: **serde**/**serde_json** for parsing and
 **chrono** for time.

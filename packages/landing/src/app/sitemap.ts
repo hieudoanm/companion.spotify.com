@@ -3,7 +3,7 @@ import { getPosts } from '@/lib/posts';
 
 export const dynamic = 'force-static';
 
-const SITE_URL = 'https://hieudoanm.github.io/spotify.wrapped/';
+const SITE_URL = 'https://hieudoanm.github.io/companion.spotify.com/';
 
 const sitemap = (): MetadataRoute.Sitemap => [
   { url: `${SITE_URL}`, changeFrequency: 'weekly', priority: 1 },

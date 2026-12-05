@@ -8,7 +8,7 @@ export interface CliAsset {
 }
 
 export const RELEASES_URL =
-  'https://github.com/hieudoanm/spotify.wrapped/releases/latest';
+  'https://github.com/hieudoanm/companion.spotify.com/releases/latest';
 
 export const CLI_ASSETS: CliAsset[] = [
   {

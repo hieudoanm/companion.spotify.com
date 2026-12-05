@@ -14,7 +14,7 @@
     {
       "id": "cell-1",
       "cell_type": "markdown",
-      "source": "# Spotify Wrapped in Rust\n\nspotify.wrapped turns the data export Spotify emails you — a ZIP of JSON — into a Wrapped-style report. This notebook walks through the same analysis the CLI runs, using only three crates: **serde**/**serde_json** for parsing and **chrono** for time.\n\nEverything here mirrors `crates/spotify-wrapped-core` in the repo: same `PlayEvent` shape, same aggregation rules, same streak definition.",
+      "source": "# Spotify Wrapped in Rust\n\ncompanion.spotify.com turns the data export Spotify emails you — a ZIP of JSON — into a Wrapped-style report. This notebook walks through the same analysis the CLI runs, using only three crates: **serde**/**serde_json** for parsing and **chrono** for time.\n\nEverything here mirrors `crates/spotify-wrapped-core` in the repo: same `PlayEvent` shape, same aggregation rules, same streak definition.",
       "metadata": {},
       "outputs": []
     },

@@ -1,6 +1,6 @@
 # assets/
 
-Canonical branding sources for spotify.wrapped.
+Canonical branding sources for companion.spotify.com.
 
 ## Layout
 

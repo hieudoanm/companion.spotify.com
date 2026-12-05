@@ -1,6 +1,6 @@
 # AGENTS.md — assets/
 
-Canonical branding for spotify.wrapped. SVGs under `branding/svg/` are the
+Canonical branding for companion.spotify.com. SVGs under `branding/svg/` are the
 source of truth; everything in `branding/png/` and
 `packages/landing/public/` is generated — never edit generated files.
 

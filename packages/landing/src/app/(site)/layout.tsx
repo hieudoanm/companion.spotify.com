@@ -2,10 +2,10 @@ import type { FC, ReactNode } from 'react';
 import Footer from '@/components/molecules/Footer';
 import Navbar from '@/components/molecules/Navbar';
 
-const GITHUB = 'https://github.com/hieudoanm/spotify.wrapped';
+const GITHUB = 'https://github.com/hieudoanm/companion.spotify.com';
 const LOGO =
   process.env.NODE_ENV === 'production'
-    ? '/spotify.wrapped/logo.svg'
+    ? '/companion.spotify.com/logo.svg'
     : '/logo.svg';
 
 const NAV_LINKS = [
@@ -30,7 +30,7 @@ interface SiteLayoutProps {
 const SiteLayout: FC<SiteLayoutProps> = ({ children }) => (
   <div className="bg-base-100 text-base-content min-h-dvh">
     <Navbar
-      name="spotify.wrapped"
+      name="companion.spotify.com"
       logoSrc={LOGO}
       links={NAV_LINKS}
       groups={NAV_GROUPS}
@@ -38,7 +38,7 @@ const SiteLayout: FC<SiteLayoutProps> = ({ children }) => (
     />
     {children}
     <Footer
-      name="spotify.wrapped"
+      name="companion.spotify.com"
       tagline="your data stays yours · local-first · MIT licensed"
       githubUrl={GITHUB}
     />

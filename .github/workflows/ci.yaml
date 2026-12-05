@@ -170,7 +170,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release create latest \
-            --title "spotify.wrapped (latest)" \
+            --title "companion.spotify.com (latest)" \
             --notes-file RELEASE.md \
             --target "$GITHUB_SHA" \
             dist/*

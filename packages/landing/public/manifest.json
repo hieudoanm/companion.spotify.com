@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "spotify.wrapped — your year in music, locally",
-  "short_name": "spotify.wrapped",
+  "name": "companion.spotify.com — your year in music, locally",
+  "short_name": "companion.spotify.com",
   "description": "Spotify Wrapped-style stats from your own data export — analyzed locally in the browser or CLI.",
   "lang": "en-US",
   "dir": "ltr",

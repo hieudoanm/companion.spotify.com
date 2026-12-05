@@ -1,8 +1,8 @@
 # AGENTS.md — packages/landing
 
-Next.js 16 (App Router) static-export site for spotify.wrapped, deployed to
-GitHub Pages at `https://hieudoanm.github.io/spotify.wrapped/` (project site —
-`basePath: "/spotify.wrapped"`, `assetPrefix` likewise in production).
+Next.js 16 (App Router) static-export site for companion.spotify.com, deployed to
+GitHub Pages at `https://hieudoanm.github.io/companion.spotify.com/` (project site —
+`basePath: "/companion.spotify.com"`, `assetPrefix` likewise in production).
 
 ## Commands
 
@@ -38,7 +38,7 @@ pnpm run test     # vitest
 - Keep `output: "export"` — no API routes, middleware, or request-time
   rendering. The analyzer must stay fully client-side: user data never
   leaves the browser (that is the product's core promise).
-- `basePath` is `/spotify.wrapped` in production — asset URLs in metadata
+- `basePath` is `/companion.spotify.com` in production — asset URLs in metadata
   are already basePath-aware via `metadataBase`; raw `fetch`/`<img>` URLs
   must be prefixed manually.
 - Themes `wrapped-dark` (dark, default) / `wrapped-light` on `<html>` via

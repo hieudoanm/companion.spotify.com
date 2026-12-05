@@ -59,7 +59,7 @@ const DownloadsView: FC = () => (
       <pre className="bg-base-200 text-base-content/80 mx-auto mt-5 w-fit rounded-box px-5 py-3 text-sm">
         <code>
           curl -fsSL{' '}
-          https://raw.githubusercontent.com/hieudoanm/spotify.wrapped/master/scripts/install.sh
+          https://raw.githubusercontent.com/hieudoanm/companion.spotify.com/master/scripts/install.sh
           | bash
         </code>
       </pre>

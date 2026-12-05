@@ -12,9 +12,9 @@ const nextConfig: NextConfig = {
   },
   output: 'export',
   trailingSlash: true,
-  // GitHub Pages project site lives under /spotify.wrapped/
-  basePath: NODE_ENV === 'production' ? '/spotify.wrapped' : '',
-  assetPrefix: NODE_ENV === 'production' ? '/spotify.wrapped' : '',
+  // GitHub Pages project site lives under /companion.spotify.com/
+  basePath: NODE_ENV === 'production' ? '/companion.spotify.com' : '',
+  assetPrefix: NODE_ENV === 'production' ? '/companion.spotify.com' : '',
   images: { unoptimized: true },
 };
 

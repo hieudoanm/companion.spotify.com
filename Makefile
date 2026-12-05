@@ -1,4 +1,4 @@
-# spotify.wrapped — Spotify data-export analysis (CLI + landing)
+# companion.spotify.com — Spotify data-export analysis (CLI + landing)
 # Common tasks: make help
 
 CARGO ?= cargo

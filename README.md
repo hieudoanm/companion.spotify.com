@@ -1,6 +1,6 @@
-# spotify.wrapped
+# companion.spotify.com
 
-[![CI](https://github.com/hieudoanm/spotify.wrapped/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/spotify.wrapped/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/hieudoanm/companion.spotify.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.spotify.com/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Turn your **Spotify data export** into a Spotify Wrapped-style report — top
 artists, tracks, minutes by month, listening streaks and genre breakdown —
@@ -46,7 +46,7 @@ make analyze ZIP=~/Downloads/spotify_data_export.zip
 ## Repository layout
 
 ```text
-spotify.wrapped/
+companion.spotify.com/
 ├── crates/
 │   ├── spotify-wrapped-core/     # zip extraction, JSON parsing, aggregation
 │   ├── spotify-wrapped-cli/      # spotify-wrapped binary (clap)

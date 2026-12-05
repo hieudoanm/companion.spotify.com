@@ -1,6 +1,6 @@
 # 00 — Overview
 
-Product vision and scope for `spotify.wrapped`.
+Product vision and scope for `companion.spotify.com`.
 
 - **What it is:** Spotify Wrapped-style analysis of your own Spotify data
   export — a Rust CLI plus an in-browser app on the landing page that turn
