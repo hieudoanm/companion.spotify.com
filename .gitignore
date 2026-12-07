@@ -16,3 +16,6 @@ node_modules/
 # Coverage output
 lcov.info
 coverage/
+
+# tracers
+.tracers/cache/
