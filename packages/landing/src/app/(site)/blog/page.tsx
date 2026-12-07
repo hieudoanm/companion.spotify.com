@@ -7,7 +7,7 @@ import type { Post } from '@/lib/posts';
 export const metadata: Metadata = {
   title: 'Blog',
   description:
-    'Writeups on how companion.spotify.com works — the export format, the Rust analysis core, and the privacy model.',
+    'Writeups on how Spotify Companion works — the export format, the Rust analysis core, and the privacy model.',
   alternates: { canonical: '/blog/' },
 };
 
@@ -52,7 +52,7 @@ const BlogPage: FC = () => {
         </p>
         <h1 className="mt-2 text-3xl font-bold">How it works</h1>
         <p className="text-base-content/60 mt-3">
-          Writeups on the analysis behind companion.spotify.com — the export format,
+          Writeups on the analysis behind Spotify Companion — the export format,
           the Rust core, and why your data never leaves your machine. Try the{' '}
           <Link href="/you/" className="text-primary hover:underline">
             analyzer

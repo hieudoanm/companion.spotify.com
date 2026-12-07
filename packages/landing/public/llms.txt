@@ -1,4 +1,4 @@
-# companion.spotify.com
+# Spotify Companion
 
 > Spotify Wrapped-style analysis of your own Spotify data export — top
 > artists, tracks, minutes by month and listening streaks, computed

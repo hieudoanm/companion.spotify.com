@@ -1,18 +1,25 @@
 {
   "id": "/",
-  "name": "companion.spotify.com — your year in music, locally",
-  "short_name": "companion.spotify.com",
-  "description": "Spotify Wrapped-style stats from your own data export — analyzed locally in the browser or CLI.",
+  "name": "Spotify Companion \u2014 your year in music, locally",
+  "short_name": "Spotify Companion",
+  "description": "Spotify Wrapped-style stats from your own data export \u2014 analyzed locally in the browser or CLI.",
   "lang": "en-US",
   "dir": "ltr",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui", "browser"],
+  "display_override": [
+    "standalone",
+    "minimal-ui",
+    "browser"
+  ],
   "orientation": "any",
   "background_color": "#121212",
   "theme_color": "#1db954",
-  "categories": ["music", "utilities"],
+  "categories": [
+    "music",
+    "utilities"
+  ],
   "prefer_related_applications": false,
   "icons": [
     {

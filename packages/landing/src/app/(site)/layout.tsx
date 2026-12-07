@@ -30,7 +30,7 @@ interface SiteLayoutProps {
 const SiteLayout: FC<SiteLayoutProps> = ({ children }) => (
   <div className="bg-base-100 text-base-content min-h-dvh">
     <Navbar
-      name="companion.spotify.com"
+      name="Spotify Companion"
       logoSrc={LOGO}
       links={NAV_LINKS}
       groups={NAV_GROUPS}
@@ -38,7 +38,7 @@ const SiteLayout: FC<SiteLayoutProps> = ({ children }) => (
     />
     {children}
     <Footer
-      name="companion.spotify.com"
+      name="Spotify Companion"
       tagline="your data stays yours · local-first · MIT licensed"
       githubUrl={GITHUB}
     />

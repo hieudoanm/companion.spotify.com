@@ -10,13 +10,13 @@ import PostPage from '../(site)/blog/[slug]/page';
 describe('pages', () => {
   it('home page renders hero, features and CTA', () => {
     const html = renderToStaticMarkup(<HomePage />);
-    expect(html).toContain('companion.spotify.com');
+    expect(html).toContain('Spotify Companion');
     expect(html).toContain('Upload once, analyze forever');
     expect(html).toContain('Everything stays in your browser');
   });
 
   it('home metadata has the default title', () => {
-    expect(homeMeta.title).toBe('companion.spotify.com');
+    expect(homeMeta.title).toBe('Spotify Companion');
   });
 
   it('you page exposes upload metadata', () => {

@@ -91,7 +91,7 @@ export const StoryFooter: FC<{ index: number; count: number }> = ({
 }) => (
   <div className="mt-auto flex items-center justify-between pt-6">
     <span className="text-xs font-semibold" style={{ color: S.dim }}>
-      companion.spotify.com
+      Spotify Companion
     </span>
     <span className="text-xs" style={{ color: S.dim }}>
       {index + 1} / {count}

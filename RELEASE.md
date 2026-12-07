@@ -1,4 +1,4 @@
-## companion.spotify.com — latest build
+## Spotify Companion — latest build
 
 A local-first toolkit that turns your Spotify data export into a
 Spotify Wrapped-style report — top artists, tracks, minutes by month,

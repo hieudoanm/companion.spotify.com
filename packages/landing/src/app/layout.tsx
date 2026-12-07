@@ -5,15 +5,15 @@ import './globals.css';
 const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('wrapped-theme');if(!t){t='wrapped-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const DESCRIPTION =
-  'companion.spotify.com turns your Spotify data export into a personal Wrapped — top artists, tracks, listening patterns, and more. Runs entirely in your browser.';
+  'Spotify Companion turns your Spotify data export into a personal Wrapped — top artists, tracks, listening patterns, and more. Runs entirely in your browser.';
 
 const BASE = process.env.NODE_ENV === 'production' ? '/companion.spotify.com' : '';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://hieudoanm.github.io/companion.spotify.com/'),
   title: {
-    default: 'companion.spotify.com — your year in music',
-    template: '%s — companion.spotify.com',
+    default: 'Spotify Companion — your year in music',
+    template: '%s — Spotify Companion',
   },
   description: DESCRIPTION,
   keywords: [
@@ -29,9 +29,9 @@ export const metadata: Metadata = {
   ],
   category: 'music',
   openGraph: {
-    siteName: 'companion.spotify.com',
+    siteName: 'Spotify Companion',
     type: 'website',
-    title: 'companion.spotify.com — your year in music',
+    title: 'Spotify Companion — your year in music',
     description: DESCRIPTION,
     url: 'https://hieudoanm.github.io/companion.spotify.com/',
     images: ['/og.png'],
@@ -51,13 +51,13 @@ const JSON_LD = {
   '@graph': [
     {
       '@type': 'WebSite',
-      name: 'companion.spotify.com',
+      name: 'Spotify Companion',
       url: 'https://hieudoanm.github.io/companion.spotify.com/',
       description: DESCRIPTION,
     },
     {
       '@type': 'SoftwareApplication',
-      name: 'companion.spotify.com',
+      name: 'Spotify Companion',
       applicationCategory: 'MultimediaApplication',
       description: DESCRIPTION,
       url: 'https://hieudoanm.github.io/companion.spotify.com/',

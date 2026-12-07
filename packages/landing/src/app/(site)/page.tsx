@@ -11,7 +11,7 @@ import {
   PiPulse,
 } from 'react-icons/pi';
 
-export const metadata: Metadata = { title: 'companion.spotify.com' };
+export const metadata: Metadata = { title: 'Spotify Companion' };
 
 const FEATURES = [
   {
@@ -58,7 +58,7 @@ export default function HomePage() {
             <span className="text-primary">decoded locally</span>
           </>
         }
-        description="companion.spotify.com is a privacy-first Wrapped for the data Spotify already gives you. Upload your export ZIP, and explore your real listening history — every play, every hour, every streak — right in your browser."
+        description="Spotify Companion is a privacy-first Wrapped for the data Spotify already gives you. Upload your export ZIP, and explore your real listening history — every play, every hour, every streak — right in your browser."
         primary={{ label: 'Launch Wrapped', href: '/you/' }}
         secondary={{ label: 'How it works', href: '/you/#how-it-works' }}
         stats={[
@@ -73,7 +73,7 @@ export default function HomePage() {
 
       <Features
         title="Everything Wrapped, on your terms"
-        description="Spotify Wrapped tells you a story Spotify chooses. companion.spotify.com tells you yours — computed from the raw export, in your browser, under your control."
+        description="Spotify Wrapped tells you a story Spotify chooses. Spotify Companion tells you yours — computed from the raw export, in your browser, under your control."
         features={FEATURES}
       />
 

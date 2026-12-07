@@ -1,6 +1,6 @@
 # assets/
 
-Canonical branding sources for companion.spotify.com.
+Canonical branding sources for Spotify Companion.
 
 ## Layout
 

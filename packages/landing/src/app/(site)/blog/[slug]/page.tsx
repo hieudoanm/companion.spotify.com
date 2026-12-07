@@ -24,7 +24,7 @@ export async function generateMetadata({
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}/` },
     openGraph: {
-      title: `${post.title} — companion.spotify.com`,
+      title: `${post.title} — Spotify Companion`,
       description: post.description,
       type: 'article',
     },

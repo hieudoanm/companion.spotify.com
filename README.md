@@ -1,4 +1,4 @@
-# companion.spotify.com
+# Spotify Companion
 
 [![CI](https://github.com/hieudoanm/companion.spotify.com/actions/workflows/ci.yaml/badge.svg?branch=master)](https://github.com/hieudoanm/companion.spotify.com/actions/workflows/ci.yaml?branch=master) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 

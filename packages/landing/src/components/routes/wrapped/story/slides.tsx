@@ -302,7 +302,7 @@ export const buildSlides = (stats: WrappedStats): ReactNode[] => {
     <StoryFrame key="outro">
       <div className="flex flex-1 flex-col items-center justify-center text-center">
         <StoryKicker>That&apos;s your Wrapped</StoryKicker>
-        <StoryBig size={80}>companion.spotify.com</StoryBig>
+        <StoryBig size={80}>Spotify Companion</StoryBig>
         {topArtist && (
           <p className="mt-6 text-lg" style={{ color: S.dim }}>
             Signature artist:{' '}
