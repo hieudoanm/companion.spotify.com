@@ -13,9 +13,11 @@ Prebuilt binaries: [latest release](https://github.com/hieudoanm/companion.spoti
 | Platform            | Asset                                                                                                                                              |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Linux x86_64        | [`cli-spotify-wrapped-x86_64-unknown-linux-gnu`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-x86_64-unknown-linux-gnu)   |
+| Linux ARM64         | [`cli-spotify-wrapped-aarch64-unknown-linux-gnu`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-aarch64-unknown-linux-gnu) |
 | macOS Apple Silicon | [`cli-spotify-wrapped-aarch64-apple-darwin`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-aarch64-apple-darwin)           |
 | macOS Intel         | [`cli-spotify-wrapped-x86_64-apple-darwin`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-x86_64-apple-darwin)             |
 | Windows x86_64      | [`cli-spotify-wrapped-x86_64-pc-windows-msvc.exe`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-x86_64-pc-windows-msvc.exe) |
+| Windows ARM64       | [`cli-spotify-wrapped-aarch64-pc-windows-msvc.exe`](https://github.com/hieudoanm/companion.spotify.com/releases/latest/download/cli-spotify-wrapped-aarch64-pc-windows-msvc.exe) |
 
 ### Quick start
 
