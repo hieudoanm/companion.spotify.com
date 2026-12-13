@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import type { FC, ReactNode } from 'react';
 import './globals.css';
 
-const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('wrapped-theme');if(!t){t='wrapped-dark';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
+const THEME_INIT_SCRIPT = `(function(){try{var t=localStorage.getItem('wrapped-theme');if(!t){t='wrapped-light';}document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`;
 
 const DESCRIPTION =
   'Spotify Companion turns your Spotify data export into a personal Wrapped — top artists, tracks, listening patterns, and more. Runs entirely in your browser.';
@@ -74,7 +74,7 @@ interface RootLayoutProps {
 const RootLayout: FC<RootLayoutProps> = ({ children }) => (
   <html
     lang="en"
-    data-theme="wrapped-dark"
+    data-theme="wrapped-light"
     suppressHydrationWarning
     className="scroll-smooth antialiased motion-reduce:scroll-auto">
     <body className="m-0 leading-relaxed" suppressHydrationWarning>
