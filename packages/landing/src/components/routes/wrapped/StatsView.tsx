@@ -68,7 +68,7 @@ const StatsView: FC<StatsViewProps> = ({
             <button
               type="button"
               onClick={onReset}
-              className="btn btn-outline btn-sm gap-1.5">
+              className="btn btn-ghost btn-sm gap-1.5">
               <PiArrowCounterClockwise className="h-4 w-4" /> Analyze another
               file
             </button>
