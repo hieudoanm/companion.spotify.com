@@ -2,13 +2,23 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { WrappedStats } from '@/lib/spotify/types';
 import { buildSlides } from '../routes/wrapped/story/slides';
-import { fmtHours, StoryFrame, StoryBig, StoryKicker, StoryLabel, StoryStat, StoryFooter } from '../routes/wrapped/story/frame';
+import {
+  fmtHours,
+  StoryFrame,
+  StoryBig,
+  StoryKicker,
+  StoryLabel,
+  StoryStat,
+  StoryFooter,
+} from '../routes/wrapped/story/frame';
 import StoryView from '../routes/wrapped/story/StoryView';
 import StatsView from '../routes/wrapped/StatsView';
 import TopList from '../routes/wrapped/TopList';
 import TrendChart from '../routes/wrapped/TrendChart';
 
-vi.mock('html-to-image', () => ({ toPng: vi.fn(async () => 'data:image/png;base64,x') }));
+vi.mock('html-to-image', () => ({
+  toPng: vi.fn(async () => 'data:image/png;base64,x'),
+}));
 
 export const stats: WrappedStats = {
   events: 4200,
@@ -46,7 +56,7 @@ describe('story frame primitives', () => {
         <StoryBig>big</StoryBig>
         <StoryLabel>label</StoryLabel>
         <StoryStat value="42" label="answer" />
-        <StoryFooter />
+        <StoryFooter index={0} count={1} />
       </StoryFrame>
     );
     expect(container.textContent).toContain('big');
@@ -121,7 +131,8 @@ describe('wrapped stat components', () => {
   it('renders StatsView with stats', () => {
     const { container } = render(<StatsView stats={stats} />);
     expect(container.textContent).toContain('Artist A');
-    for (const b of Array.from(container.querySelectorAll('button'))) fireEvent.click(b);
+    for (const b of Array.from(container.querySelectorAll('button')))
+      fireEvent.click(b);
   });
 
   it('renders TopList entries', () => {

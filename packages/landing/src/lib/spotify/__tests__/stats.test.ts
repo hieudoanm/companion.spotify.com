@@ -6,7 +6,7 @@ const ev = (
   endTime: string,
   artist: string,
   track: string,
-  msPlayed: number,
+  msPlayed: number
 ): PlayEvent => ({ endTime, artist, track, msPlayed });
 
 describe('computeStats', () => {

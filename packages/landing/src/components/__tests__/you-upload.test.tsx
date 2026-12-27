@@ -38,8 +38,18 @@ const makeZip = (entries: Record<string, string>): File => {
 
 const GOOD_ZIP = makeZip({
   'MyData/streaming_history.json': JSON.stringify([
-    { endTime: '2024-05-01 10:00', artistName: 'A', trackName: 'T', msPlayed: 30000 },
-    { endTime: '2024-05-02 11:00', artistName: 'B', trackName: 'U', msPlayed: 20000 },
+    {
+      endTime: '2024-05-01 10:00',
+      artistName: 'A',
+      trackName: 'T',
+      msPlayed: 30000,
+    },
+    {
+      endTime: '2024-05-02 11:00',
+      artistName: 'B',
+      trackName: 'U',
+      msPlayed: 20000,
+    },
   ]),
   'readme.txt': 'not a history file',
 });
@@ -54,7 +64,9 @@ beforeEach(() => {
 describe('YouUpload', () => {
   it('rejects non-zip files', async () => {
     const { container } = render(<YouUpload />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const input = container.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
     const bad = new File(['x'], 'notes.txt', { type: 'text/plain' });
     await act(async () => {
       fireEvent.change(input, { target: { files: [bad] } });
@@ -65,7 +77,9 @@ describe('YouUpload', () => {
 
   it('rejects oversized files', async () => {
     const { container } = render(<YouUpload />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const input = container.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
     const big = new File(['x'], 'big.zip', { type: 'application/zip' });
     Object.defineProperty(big, 'size', { value: 201 * 1024 * 1024 });
     await act(async () => {
@@ -77,18 +91,24 @@ describe('YouUpload', () => {
 
   it('reports zips without streaming history', async () => {
     const { container } = render(<YouUpload />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const input = container.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
     const emptyZip = makeZip({ 'foo.txt': 'nothing' });
     await act(async () => {
       fireEvent.change(input, { target: { files: [emptyZip] } });
       await flush();
     });
-    expect(container.textContent).toMatch(/no streaming history|Could not read/i);
+    expect(container.textContent).toMatch(
+      /no streaming history|Could not read/i
+    );
   });
 
   it('parses a valid export and navigates to results', async () => {
     const { container } = render(<YouUpload />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const input = container.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
     await act(async () => {
       fireEvent.change(input, { target: { files: [GOOD_ZIP] } });
       await flush();
@@ -110,10 +130,16 @@ describe('YouUpload', () => {
 
   it('handles corrupt zip bytes gracefully', async () => {
     const { container } = render(<YouUpload />);
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
-    const corrupt = new File([new Uint8Array([1, 2, 3, 4]).buffer as ArrayBuffer], 'bad.zip', {
-      type: 'application/zip',
-    });
+    const input = container.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
+    const corrupt = new File(
+      [new Uint8Array([1, 2, 3, 4]).buffer as ArrayBuffer],
+      'bad.zip',
+      {
+        type: 'application/zip',
+      }
+    );
     await act(async () => {
       fireEvent.change(input, { target: { files: [corrupt] } });
       await flush();
@@ -124,7 +150,9 @@ describe('YouUpload', () => {
   it('browse button click delegates to input', () => {
     const { container } = render(<YouUpload />);
     const zone = container.querySelector('button')!;
-    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const input = container.querySelector(
+      'input[type="file"]'
+    ) as HTMLInputElement;
     const clickSpy = vi.spyOn(input, 'click').mockImplementation(() => {});
     fireEvent.click(zone);
     expect(clickSpy).toHaveBeenCalled();
@@ -147,8 +175,8 @@ describe('YouResults', () => {
       await flush();
     });
     expect(container.textContent?.length).toBeGreaterThan(10);
-    const resetBtn = Array.from(container.querySelectorAll('button')).find((b) =>
-      b.textContent?.match(/reset|again|new/i)
+    const resetBtn = Array.from(container.querySelectorAll('button')).find(
+      (b) => b.textContent?.match(/reset|again|new/i)
     );
     if (resetBtn) {
       fireEvent.click(resetBtn);
@@ -161,6 +189,7 @@ describe('HowItWorks', () => {
   it('renders', () => {
     const { container } = render(<HowItWorks />);
     expect(container.innerHTML.length).toBeGreaterThan(0);
-    for (const b of Array.from(container.querySelectorAll('button'))) fireEvent.click(b);
+    for (const b of Array.from(container.querySelectorAll('button')))
+      fireEvent.click(b);
   });
 });
