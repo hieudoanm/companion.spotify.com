@@ -49,31 +49,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7.0.1
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6.1.1
+      - name: Set up Node.js via ovm
+        uses: hieudoanm/open.version.manager@master
         with:
-          version: 12.31.0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: pnpm
-          cache-dependency-path: pnpm-lock.yaml
-
+          install: node rust
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       # The landing imports @spotify-wrapped/wasm (crates/spotify-wrapped-wasm);
       # pkg/ is generated, not committed — build it before typecheck.
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          targets: wasm32-unknown-unknown
-
-      - name: Cache cargo artifacts
-        uses: Swatinem/rust-cache@v2.9.3
-
       - name: Build wasm bindings
         run: make -C crates/spotify-wrapped-wasm build-wasm
 
