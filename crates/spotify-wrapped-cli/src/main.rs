@@ -1,6 +1,8 @@
 //! spotify-wrapped CLI — analyse a Spotify data export and print or render a
 //! Wrapped-style report.
 
+mod figlet;
+
 use std::ffi::OsStr;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -64,6 +66,7 @@ enum Command {
 }
 
 fn main() -> Result<()> {
+    eprintln!("{}", figlet::self_banner());
     let cli = Cli::parse();
     match cli.command {
         Command::Analyze { input, top, json } => {
