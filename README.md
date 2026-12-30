@@ -28,7 +28,6 @@ format, the aggregation pipeline, and the privacy model.
 | --- | --- |
 | ![Landing](packages/landing/screenshots/00-home.png) | ![Downloads](packages/landing/screenshots/03-downloads.png) |
 
-
 ## Quickstart
 
 ```bash
@@ -50,22 +49,6 @@ From a source checkout:
 ```bash
 cargo build --release -p spotify-wrapped-cli
 make analyze ZIP=~/Downloads/spotify_data_export.zip
-```
-
-## Repository layout
-
-```text
-companion.spotify.com/
-├── crates/
-│   ├── spotify-wrapped-core/     # zip extraction, JSON parsing, aggregation
-│   ├── spotify-wrapped-cli/      # spotify-wrapped binary (clap)
-│   └── spotify-wrapped-wasm/     # wasm-bindgen wrapper for the in-browser app
-├── packages/
-│   └── landing/                  # Next.js static site → GitHub Pages
-│                                 #   /you upload → /you/results, /me, blog
-├── docs/                       # numbered spec docs (00–12)
-├── assets/                     # canonical branding SVGs + generated PNGs
-└── scripts/                    # install.sh / install-local.sh
 ```
 
 ## Privacy
