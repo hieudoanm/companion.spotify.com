@@ -65,7 +65,7 @@ jobs:
           install: 'rust'
 
       - name: Install cargo-llvm-cov
-        uses: taiki-e/install-action@cargo-llvm-cov
+        run: cargo install cargo-llvm-cov --locked
 
       # Coverage gate: keep headroom for platform variance while blocking
       # regressions; raise the floor as the workspace matures.
