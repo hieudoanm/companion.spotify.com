@@ -3,7 +3,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useRef, useState } from 'react';
 import type { ChangeEvent, DragEvent, FC } from 'react';
-import init, { analyze_export } from '@spotify-wrapped/wasm';
+import init, { analyze_export } from '@companion.spotify.com/wasm';
 import { PiFileZip, PiUploadSimple } from 'react-icons/pi';
 import { parseExport } from '@/lib/spotify/parse';
 import { computeStats } from '@/lib/spotify/stats';

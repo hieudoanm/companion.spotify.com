@@ -10,7 +10,7 @@ make build-wasm   # cargo build --target wasm32-unknown-unknown + wasm-bindgen â
 ```
 
 `pkg/` is generated and gitignored. The landing consumes it as the
-`@spotify-wrapped/wasm` pnpm workspace package.
+`@companion.spotify.com/wasm` pnpm workspace package.
 
 ## API
 

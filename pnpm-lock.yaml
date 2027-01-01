@@ -214,7 +214,7 @@ importers:
 
   packages/landing:
     dependencies:
-      '@spotify-wrapped/wasm':
+      '@companion.spotify.com/wasm':
         specifier: workspace:*
         version: link:../../crates/spotify-wrapped-wasm
       '@tailwindcss/typography':

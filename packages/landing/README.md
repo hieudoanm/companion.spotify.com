@@ -1,4 +1,4 @@
-# @spotify-wrapped/landing
+# @companion.spotify.com/landing
 
 Static-export Next.js site for Spotify Companion — the landing page, the
 in-browser Wrapped analyzer (`/app`), and the blog (`/blog`).

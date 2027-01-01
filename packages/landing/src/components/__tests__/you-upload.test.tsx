@@ -10,7 +10,7 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-vi.mock('@spotify-wrapped/wasm', () => ({
+vi.mock('@companion.spotify.com/wasm', () => ({
   default: vi.fn(async () => Promise.reject(new Error('no wasm in jsdom'))),
   analyze_export: vi.fn(() => {
     throw new Error('no wasm');

@@ -1,5 +1,5 @@
 {
-  "name": "@spotify-wrapped/workspace",
+  "name": "@companion.spotify.com/workspace",
   "version": "0.0.1",
   "private": true,
   "description": "Spotify Companion — Spotify data-export analysis: CLI + landing with in-browser Wrapped-style reports",
